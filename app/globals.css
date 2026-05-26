@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  /* Backgrounds */
+  --bg-primary:    #0C0C10;
+  --bg-secondary:  #111116;
+  --bg-tertiary:   #16161D;
+  --bg-overlay:    #0C0C10F5;
+
+  /* Text */
+  --text-primary:  #E8E8E2;
+  --text-secondary:#8A8A96;
+  --text-tertiary: #4A4A58;
+  --text-inverted: #0C0C10;
+
+  /* Accent — Electric Indigo */
+  --accent:        #7C6AF7;
+  --accent-dim:    #7C6AF720;
+  --accent-glow:   #7C6AF740;
+
+  /* Borders */
+  --border:        rgba(255, 255, 255, 0.07);
+  --border-accent: rgba(124, 106, 247, 0.3);
+
+  /* Terminal — only used inside Terminal component */
+  --terminal-green:#4AF89A;
+  --terminal-dim:  #4AF89A80;
+
+  /* Semantic */
+  --success:       #4AF89A;
+  --warning:       #F7C94A;
+  --error:         #F76A6A;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), 'Geist Fallback', sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback', monospace;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scroll progress bar — native CSS scroll-driven animation */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  z-index: 100;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  animation: scroll-track linear;
+  animation-timeline: scroll(root);
+}
+
+@keyframes scroll-track {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Terminal cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
