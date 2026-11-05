@@ -1,90 +1,46 @@
-# Mahesh's Portfolio
+# Maheshwar Patnala Portfolio
 
-A minimalist, high-performance personal portfolio showcasing AI systems, research, and full-stack projects.
+Next.js App Router portfolio for **Maheshwar Patnala**, positioned around thoughtful software, AI systems, and product engineering.
 
-## About
+The site is built from the planning and requirements documents in [`archive/NEW/`](archive/NEW/). Public case studies use the approved high-level descriptions and attribution boundaries from the plan. Unverified metrics, restricted assets, and demo or source links that have not cleared review remain unpublished.
 
-This portfolio documents my journey as a **pre-final year CS (AI/ML) student** at **VNRVJIET, Hyderabad**, with production experience building:
-- **Stateful multi-agent orchestration systems** at Orbimesh (Sweden-based startup)
-- **ML-driven decision platforms** for loan/insurance underwriting and GST fraud detection
-- **Full-stack civic-tech infrastructure** deployed at national scale
-
-**Current focus:** Agentic AI systems, explainable ML, satellite computing, and geopolitical analysis.
-
-### Key Achievements
-- 🏆 **Top 1,000 of 83,000+ teams** — Amazon ML Challenge 2025 (SMAPE: 50.1)
-- 📰 **2 Accepted Conference Publications** — ICICA 2026 (Wildfire Detection, Smart Irrigation)
-- 🚀 **National Finalist** — India Innovates Hackathon (JanSamadhan Civic Platform)
-- 💼 **AI Engineer @ Orbimesh** — Multi-agent orchestration, OAuth2 integrations, enterprise security hardening
-
-## Why This Repo Exists
-
-This portfolio is built to:
-1. **Demonstrate full-stack execution** — from concept to production-deployed systems
-2. **Showcase technical depth** — LangGraph agents, graph databases, explainable AI, satellite computing
-3. **Document systems thinking** — end-to-end problem solving across ML, infrastructure, and product
-4. **Be fully open** — source code visible for collaboration and feedback
-
-## Tech Stack
-
-- **Frontend:** Next.js (static export), React, Tailwind CSS v4, motion/react
-- **Architecture:** Client-side rendering, no API routes, fully self-contained
-- **Deployment:** Vercel CDN edge
-- **Fonts:** Geist Sans + Geist Mono (Vercel)
-
-## Features
-
-✨ **Terminal Boot Sequence** — Custom typing animation on first visit  
-📱 **Responsive Design** — Desktop, tablet, mobile optimized  
-🎨 **Dark Mode Only** — Accent-driven color system  
-⌨️ **Keyboard Navigation** — Full accessibility support  
-🔍 **Active Section Tracking** — Dynamic nav highlighting  
-📋 **Translucent Detail Cards** — Click projects/research/experience for full context  
-🔄 **Resume Integration** — Resume data embedded in portfolio + PDF download  
-
-## Local Development
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000).
 
-## Build & Deploy
+## Verify and build
 
 ```bash
+npm run lint
+npm run typecheck
 npm run build
-npm run start  # preview static export
+npm start
 ```
 
-The `out/` directory contains the static site ready for deployment to Vercel or any static host.
+The production build prerenders the current routes as static pages. Import this repository into Vercel and keep the detected Next.js framework, root directory, and `npm run build` command. No database, API keys, or Vercel Functions are required for the current site. The project targets Node.js 20.9 or newer. Vercel’s production domain is used for canonical metadata, `robots.txt`, and `sitemap.xml`; set `origin` in `content/site.ts` to override it with a custom canonical domain.
 
-## Structure
+## Content and assets
 
-```
-components/
-  ├── nav/         # Navigation with active section tracking
-  ├── sections/    # Page sections (Hero, About, Projects, Research, etc.)
-  └── ui/          # Reusable primitives (SectionLabel, Tag, DetailModal)
-data/
-  ├── projects.ts  # Featured projects with details
-  ├── research.ts  # Published papers
-  ├── experience.ts# Work experience
-  └── skills.ts    # Technical skills organized by category
-lib/
-  └── variants.ts  # Motion animation variants
-```
+- `content/site.ts` contains the positioning, navigation, and public destination settings.
+- `content/site.ts` also controls the hero portrait path (`portraitSrc`) and canonical-origin override (`origin`).
+- `content/about.ts` contains the About copy, confirmed education, and selected interests.
+- `content/projects.ts`, `content/experience.ts`, and `content/playground.ts` are the typed public content registries. They follow the plan's relationship labels, contribution boundaries, and evidence caveats.
+- `lib/content/validation.ts` checks editorial records, public links, asset paths, the HTTPS Google Drive résumé destination, and required case-study sections during the build.
+- Only approved media belongs under `public/`. Local materials waiting for approval belong outside `public/`.
 
-## About Me
+The previous portfolio data and helper are preserved under `archive/legacy-app/` for reference; the old UI components have been removed. Archived files are not imported or included in active lint/typecheck or Vercel deployment uploads. Add reviewed material to the new content registries instead.
 
-**Mahesh Chandra Mouli Patnala**  
-📧 maheshwarpatnala@gmail.com  
-🔗 [LinkedIn](https://linkedin.com/in/maheshwarpatnala) | [GitHub](https://github.com/Space-Xplorer)
+Project records with `status: 'draft'` or `status: 'withheld'` are excluded from public cards, routes, metadata, and the sitemap. Keep projects such as the CTF platform withheld until the plan's release and security checks are complete. Never add confidential source, internal screenshots, client or participant data, or unapproved external links to public content.
 
-**Interests:** Agentic AI, graph databases, satellite computing, geopolitics, UI/UX design  
-**Location:** Hyderabad, India (Open to remote work)
+The existing May 2026 résumé is kept in the ignored `private-assets/` directory. The public résumé button uses the Google Drive share URL configured as `resumeHref` in `content/site.ts`; update it there whenever the Drive file changes, and keep its sharing setting available to intended viewers. Configure email and social URLs in the same file when confirmed.
 
-## License
+## Design and requirements
 
-Apache License 2.0 — see [LICENSE](./LICENSE) file for details.
+- [`Portfolio_Plan.md`](archive/NEW/Portfolio_Plan.md) — positioning, project priorities, evidence and visual direction.
+- [`Portfolio_SSR.md`](archive/NEW/Portfolio_SSR.md) — site structure and functional requirements.
+- [`Portfolio_LLD.md`](archive/NEW/Portfolio_LLD.md) — component boundaries, content contracts, route behavior, and SOLID design.

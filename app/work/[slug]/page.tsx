@@ -1,0 +1,93 @@
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import SiteHeader from '@/components/layout/SiteHeader'
+import SiteFooter from '@/components/layout/SiteFooter'
+import RelationshipLabel from '@/components/work/RelationshipLabel'
+import { getPublishedProjectBySlug, getPublishedProjects, getRelatedProjects } from '@/lib/content/queries'
+import { createPageMetadata } from '@/lib/metadata'
+
+type RouteProps = { params: Promise<{ slug: string }> }
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return getPublishedProjects().map((project) => ({ slug: project.slug }))
+}
+
+export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
+  const { slug } = await params
+  const project = getPublishedProjectBySlug(slug)
+  if (!project) return createPageMetadata('Work', 'Selected software and AI engineering case studies.', `/work/${slug}`)
+  return createPageMetadata(project.title, project.summary, `/work/${slug}`)
+}
+
+export default async function CaseStudyRoute({ params }: RouteProps) {
+  const { slug } = await params
+  const project = getPublishedProjectBySlug(slug)
+  if (!project) notFound()
+  const relatedProjects = getRelatedProjects(project.slug, 1)
+
+  return (
+    <>
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1}>
+        <header className="case-study-hero shell">
+          <Link className="text-link" href="/#work">← Selected work</Link>
+          <p className="eyebrow" style={{ marginTop: '2rem' }}>{project.categories.join(' / ')}</p>
+          <RelationshipLabel relationship={project.relationship} />
+          <h1>{project.title}</h1>
+          <p>{project.subtitle}</p>
+          <p>{project.summary}</p>
+          {project.heroAsset && (
+            <div className="asset-frame" style={{ aspectRatio: project.heroAsset.aspectRatio ?? '16 / 9', marginTop: '2.5rem' }}>
+              <Image src={project.heroAsset.src} alt={project.heroAsset.alt} fill priority sizes="100vw" style={{ objectFit: 'cover' }} />
+            </div>
+          )}
+          <div className="case-study-links">
+            {project.links.map((link) => (
+              <a className="text-link" key={`${link.kind}-${link.href}`} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>{link.label} <span aria-hidden="true">↗</span></a>
+            ))}
+          </div>
+        </header>
+        <div className="case-study-content shell">
+          <section className="case-study-section" aria-labelledby="at-a-glance">
+            <h2 id="at-a-glance">At a glance</h2>
+            <p><strong>My role:</strong> {project.role}</p>
+            {project.teamContext && <p><strong>Team context:</strong> {project.teamContext}</p>}
+            {project.period && <p><strong>Period:</strong> {project.period}</p>}
+            <p><strong>Areas:</strong> {project.categories.join(', ')}</p>
+            {project.stack.length > 0 && <p><strong>Tools:</strong> {project.stack.join(', ')}</p>}
+          </section>
+          {project.sections.map((section) => (
+            <section className="case-study-section" id={section.id} key={section.id}>
+              <h2>{section.heading}</h2>
+              {section.type === 'prose' && <p>{section.body}</p>}
+              {section.type === 'bullets' && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}
+              {section.type === 'metric' && <div><strong>{section.value}</strong><p>{section.context}</p></div>}
+              {section.type === 'architecture' && (
+                <>
+                  <div className="asset-frame" style={{ aspectRatio: section.asset.aspectRatio ?? '16 / 9' }}>
+                    <Image src={section.asset.src} alt={section.asset.alt} fill sizes="(max-width: 800px) 100vw, 800px" style={{ objectFit: 'contain' }} />
+                  </div>
+                  <p>{section.textAlternative}</p>
+                </>
+              )}
+            </section>
+          ))}
+        </div>
+        {relatedProjects.length > 0 && (
+          <section className="section section--work" aria-labelledby="next-project-heading">
+            <div className="shell">
+              <p className="eyebrow">Keep exploring</p>
+              <h2 id="next-project-heading">Next case study</h2>
+              <Link className="text-link" href={`/work/${relatedProjects[0].slug}`}>{relatedProjects[0].title} <span aria-hidden="true">→</span></Link>
+            </div>
+          </section>
+        )}
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

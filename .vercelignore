@@ -1,0 +1,9 @@
+# Keep planning, archived source and private working files out of deployment uploads.
+archive/
+private-assets/
+tmp/
+.env
+.env.*
+README.md
+LICENSE
+*.tsbuildinfo
