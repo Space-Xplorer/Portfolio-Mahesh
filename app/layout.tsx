@@ -1,6 +1,21 @@
+import { Outfit, Kaushan_Script } from 'next/font/google'
 import { createPageMetadata } from '@/lib/metadata'
 import { site } from '@/content/site'
 import './globals.css'
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-outfit',
+  display: 'swap',
+})
+
+const kaushan = Kaushan_Script({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-kaushan',
+  display: 'swap',
+})
 
 export const metadata = createPageMetadata(site.name, site.description)
 
@@ -8,7 +23,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${outfit.variable} ${kaushan.variable}`}>
       <body>{children}</body>
     </html>
   )
