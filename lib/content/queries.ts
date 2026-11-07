@@ -41,7 +41,8 @@ function publicProject(record: ProjectRecord): PublishedProject {
   return {
     slug: record.slug,
     title: record.title,
-    subtitle: record.subtitle,
+    outcome: record.outcome,
+    monogram: record.monogram,
     relationship: record.relationship,
     categories: record.categories,
     featured: record.featured,
@@ -51,6 +52,8 @@ function publicProject(record: ProjectRecord): PublishedProject {
     period: record.period,
     stack: record.stack,
     heroAsset: record.heroAsset,
+    cardImage: record.cardImage,
+    evidence: record.evidence,
     sections,
     links: record.links
       .filter((link) => link.approved)
@@ -81,6 +84,12 @@ export function getPublishedProjects(): PublishedProject[] {
 
 export function getPublishedFeaturedProjects(): PublishedProject[] {
   return publishedProjects().filter((project) => project.featured).map(publicProject)
+}
+
+export function getPublishedNonFeaturedProjects(): PublishedProject[] {
+  return publishedProjects()
+    .filter((project) => !project.featured)
+    .map(publicProject)
 }
 
 export function getPublishedProjectBySlug(slug: string): PublishedProject | null {

@@ -45,3 +45,7 @@ next-env.d.ts
 
 #legacy components
 archive/
+
+#agent context
+.kiro/
+.agents/

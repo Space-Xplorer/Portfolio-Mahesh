@@ -27,7 +27,7 @@ The production build prerenders the current routes as static pages. Import this 
 ## Content and assets
 
 - `content/site.ts` contains the positioning, navigation, and public destination settings.
-- `content/site.ts` also controls the hero portrait path (`portraitSrc`) and canonical-origin override (`origin`).
+- `content/site.ts` also controls the hero headshot path (`headshotSrc`) and canonical-origin override (`origin`). An empty `headshotSrc` shows the MP initials placeholder.
 - `content/about.ts` contains the About copy, confirmed education, and selected interests.
 - `content/projects.ts`, `content/experience.ts`, and `content/playground.ts` are the typed public content registries. They follow the plan's relationship labels, contribution boundaries, and evidence caveats.
 - `lib/content/validation.ts` checks editorial records, public links, asset paths, the HTTPS Google Drive résumé destination, and required case-study sections during the build.
@@ -35,7 +35,7 @@ The production build prerenders the current routes as static pages. Import this 
 
 The previous portfolio data and helper are preserved under `archive/legacy-app/` for reference; the old UI components have been removed. Archived files are not imported or included in active lint/typecheck or Vercel deployment uploads. Add reviewed material to the new content registries instead.
 
-Project records with `status: 'draft'` or `status: 'withheld'` are excluded from public cards, routes, metadata, and the sitemap. Keep projects such as the CTF platform withheld until the plan's release and security checks are complete. Never add confidential source, internal screenshots, client or participant data, or unapproved external links to public content.
+Project records with `status: 'draft'` or `status: 'withheld'` are excluded from public cards, routes, metadata, and the sitemap. The CTF platform is a published case study at `/work/ctf-platform`. KS-Main is a published scaffold at `/work/ks-main` until its description, stack, and repository are filled in. Never add confidential source, internal screenshots, client or participant data, or unapproved external links to public content.
 
 The existing May 2026 résumé is kept in the ignored `private-assets/` directory. The public résumé button uses the Google Drive share URL configured as `resumeHref` in `content/site.ts`; update it there whenever the Drive file changes, and keep its sharing setting available to intended viewers. Configure email and social URLs in the same file when confirmed.
 

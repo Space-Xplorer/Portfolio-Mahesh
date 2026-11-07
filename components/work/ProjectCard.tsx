@@ -1,13 +1,17 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { PublishedProject } from '@/lib/content/types'
 import RelationshipLabel from '@/components/work/RelationshipLabel'
 
-export default function ProjectCard({ project, index }: { project: PublishedProject; index: number }) {
+export default function ProjectCard({ project }: { project: PublishedProject; index: number }) {
   return (
-    <article className={`project-card project-card--${(index % 3) + 1}`}>
+    <article className="project-card">
       <div className="project-card__visual" aria-hidden="true">
-        <span className="project-card__number">0{index + 1}</span>
-        <span className="project-card__motif">{project.categories[0] ?? 'work'}</span>
+        {project.cardImage ? (
+          <Image src={project.cardImage.src} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+        ) : (
+          <span className="project-card__monogram">{project.monogram}</span>
+        )}
       </div>
       <div className="project-card__body">
         <div className="project-card__meta">

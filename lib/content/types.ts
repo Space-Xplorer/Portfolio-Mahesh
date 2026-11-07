@@ -61,10 +61,17 @@ export type ProjectSection =
       claimId: string
     }
 
+export type ProjectEvidence = {
+  label: string
+  href?: string
+  note?: string
+}
+
 export type ProjectRecord = {
   slug: ProjectSlug
   title: string
-  subtitle: string
+  outcome: string
+  monogram: string
   relationship: Relationship
   categories: ProjectCategory[]
   status: PublicationStatus
@@ -75,6 +82,8 @@ export type ProjectRecord = {
   period?: string
   stack: string[]
   heroAsset?: Asset
+  cardImage?: Asset
+  evidence?: ProjectEvidence
   sections: ProjectSection[]
   links: ProjectLinkRecord[]
   claims: EditorialClaim[]

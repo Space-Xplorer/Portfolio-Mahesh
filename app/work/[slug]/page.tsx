@@ -38,7 +38,7 @@ export default async function CaseStudyRoute({ params }: RouteProps) {
           <p className="eyebrow" style={{ marginTop: '2rem' }}>{project.categories.join(' / ')}</p>
           <RelationshipLabel relationship={project.relationship} />
           <h1>{project.title}</h1>
-          <p>{project.subtitle}</p>
+          <p className="case-study-hero__outcome">{project.outcome}</p>
           <p>{project.summary}</p>
           {project.heroAsset && (
             <div className="asset-frame" style={{ aspectRatio: project.heroAsset.aspectRatio ?? '16 / 9', marginTop: '2.5rem' }}>
@@ -49,6 +49,15 @@ export default async function CaseStudyRoute({ params }: RouteProps) {
             {project.links.map((link) => (
               <a className="text-link" key={`${link.kind}-${link.href}`} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>{link.label} <span aria-hidden="true">↗</span></a>
             ))}
+            {project.evidence &&
+              (project.evidence.href ? (
+                <a className="evidence" href={project.evidence.href} target="_blank" rel="noreferrer">{project.evidence.label} <span aria-hidden="true">↗</span></a>
+              ) : (
+                <>
+                  <a className="evidence evidence--pending" aria-disabled tabIndex={-1}>{project.evidence.label}</a>
+                  {project.evidence.note && <p className="evidence__note">{project.evidence.note}</p>}
+                </>
+              ))}
           </div>
         </header>
         <div className="case-study-content shell">

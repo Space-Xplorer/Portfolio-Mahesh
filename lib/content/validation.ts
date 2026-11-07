@@ -5,6 +5,7 @@ import { experience } from '@/content/experience'
 import { playgroundItems } from '@/content/playground'
 import { projects } from '@/content/projects'
 import { site } from '@/content/site'
+import { homeStats } from '@/content/stats'
 import type { Asset, ProjectRecord } from '@/lib/content/types'
 
 const forbiddenText = /(?:TODO|FIXME|example\.com|your[- ]?(?:name|email|url))/i
@@ -28,11 +29,19 @@ function validateAsset(asset: Asset | undefined, owner: string) {
 
 function validateProject(project: ProjectRecord) {
   assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug), `invalid project slug "${project.slug}"`)
-  for (const field of [project.title, project.subtitle, project.summary, project.role]) {
+  for (const field of [project.title, project.outcome, project.summary, project.role]) {
     assert(Boolean(field.trim()) && !forbiddenText.test(field), `${project.slug} has missing or placeholder copy`)
   }
+  assert(/^[A-Z][A-Za-z]?$/.test(project.monogram), `${project.slug} monogram must be one or two letters starting with an uppercase letter`)
   assert(project.categories.length > 0, `${project.slug} needs at least one category`)
   validateAsset(project.heroAsset, project.slug)
+  validateAsset(project.cardImage, project.slug)
+  if (project.evidence) {
+    assert(Boolean(project.evidence.label.trim()) && !forbiddenText.test(project.evidence.label), `${project.slug} has a missing or placeholder evidence label`)
+    if (project.evidence.href) {
+      assert(project.evidence.href.startsWith('https://') && !forbiddenText.test(project.evidence.href), `${project.slug} evidence href must be an HTTPS URL and not a placeholder`)
+    }
+  }
 
   const claimIds = new Set(project.claims.map((claim) => claim.id))
   assert(claimIds.size === project.claims.length, `${project.slug} has duplicate claim ids`)
@@ -69,20 +78,23 @@ function validateProject(project: ProjectRecord) {
   if (project.status === 'published') {
     assert(project.sections.length > 0, `${project.slug} is published without case-study sections`)
     assert(project.role.length > 0 && project.summary.length > 0, `${project.slug} is missing public attribution or summary`)
-    const headings = new Set(project.sections.map((section) => section.heading.trim().toLowerCase()))
     const requiredHeadings = [
       'the problem',
       'constraints',
       'my contribution',
-      'how it works',
       'engineering decisions',
       'implementation',
       'validation',
       'results',
       'limitations',
     ]
-    const missing = requiredHeadings.filter((heading) => !headings.has(heading))
-    assert(missing.length === 0, `${project.slug} is missing required case-study sections: ${missing.join(', ')}`)
+    const orderedHeadings = project.sections
+      .map((section) => section.heading.trim().toLowerCase())
+      .filter((heading) => requiredHeadings.includes(heading))
+    const inOrder =
+      orderedHeadings.length === requiredHeadings.length &&
+      orderedHeadings.every((heading, index) => heading === requiredHeadings[index])
+    assert(inOrder, `${project.slug} case-study sections are missing or out of order: ${orderedHeadings.join(' → ')}`)
   }
 }
 
@@ -122,6 +134,20 @@ export function validateEditorialContent() {
       assert(false, `${label} destination must be a valid HTTPS URL`)
     }
     assert(parsedUrl?.protocol === 'https:', `${label} destination must use HTTPS`)
+  }
+
+  assert(Boolean(site.signature.trim()), 'site signature is required')
+  if (site.formspreeEndpoint) {
+    assert(site.formspreeEndpoint.startsWith('https://'), 'Formspree endpoint must be an HTTPS URL')
+  }
+  if (site.headshotSrc) {
+    assert(/^\/[a-zA-Z0-9_./-]+$/.test(site.headshotSrc) && !site.headshotSrc.includes('..'), 'headshot source must be an approved public path')
+    assert(existsSync(resolve(process.cwd(), 'public', site.headshotSrc.slice(1))), `headshot asset does not exist: ${site.headshotSrc}`)
+  }
+
+  for (const stat of homeStats) {
+    assert(Boolean(stat.value.trim()) && Boolean(stat.label.trim()), 'homeStats entry needs a non-empty value and label')
+    assert(typeof stat.enabled === 'boolean', 'homeStats entry needs an enabled boolean')
   }
 
   const slugs = new Set(projects.map((project) => project.slug))

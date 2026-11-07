@@ -37,7 +37,7 @@ export const experience: ExperienceRecord[] = [
     summary: 'Led conception, planning, and technical development of a thermal wildfire-detection prototype with collaborators.',
     contributions: [
       'Developed training, inference, physical-gating, and edge-export components.',
-      'Worked with collaborators; no paper acceptance or deployment claim is made.',
+      'Worked with collaborators; no paper status or hardware deployment is claimed here.',
     ],
     projectSlug: 'wildfire-detection' as ExperienceRecord['projectSlug'],
     status: 'published',
@@ -45,9 +45,9 @@ export const experience: ExperienceRecord[] = [
   {
     id: 'ey-techathon',
     organisation: 'EY Techathon · RFP Orchestrator',
-    title: 'Team Project Lead',
+    title: 'Build lead — product ideation & integration',
     relationship: 'team-hackathon',
-    summary: 'Led product ideation and team coordination for a human-reviewed RFP workflow prototype.',
+    summary: 'Drove product ideation, team coordination, and component integration for a human-reviewed RFP workflow prototype.',
     contributions: [
       'Divided work across the team and drove component integration.',
       'Helped shape a workflow combining document extraction, requirement analysis, and human review.',
@@ -62,6 +62,7 @@ export const experience: ExperienceRecord[] = [
     relationship: 'collaborative-project',
     period: 'November 2025',
     summary: 'Contributed to a collaborative platform used for the Convergence CTF event.',
+    projectSlug: 'ctf-platform' as ExperienceRecord['projectSlug'],
     contributions: [
       'Worked across gameplay features, room progression, and challenge or admin functionality.',
       'Contributed to integration and deployment configuration with the project team.',

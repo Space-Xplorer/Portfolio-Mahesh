@@ -12,6 +12,7 @@ export function Hero() {
   return (
     <section className="hero shell" id="hero">
       <div className="hero__copy">
+        <span className="hero__signature">{site.signature}</span>
         <p className="eyebrow"><span className="status-dot" /> Software · AI · Product</p>
         <h1>{site.positioning}</h1>
         <p className="hero__intro">{site.introduction}</p>
@@ -19,22 +20,24 @@ export function Hero() {
           <Link className="button button--dark" href="/#work">Explore my work <span aria-hidden="true">↓</span></Link>
           <ResumeLink className="text-link" />
         </div>
+        <div className="hero__underline" aria-hidden="true" />
       </div>
       <div className="hero__art">
-        <div className="hero__portrait-frame">
-          <Image
-            src={site.portraitSrc}
-            alt={`Portrait of ${site.name}`}
-            fill
-            priority
-            quality={82}
-            sizes="(max-width: 760px) 68vw, 370px"
-            className="hero__portrait"
-          />
+        <div className="hero__headshot">
+          {site.headshotSrc ? (
+            <Image
+              src={site.headshotSrc}
+              alt={`Portrait of ${site.name}`}
+              fill
+              priority
+              quality={82}
+              sizes="(max-width: 760px) 68vw, 280px"
+            />
+          ) : (
+            <span>MP</span>
+          )}
         </div>
-        <span className="hero__art-label">Curiosity in motion</span>
       </div>
-      <a className="hero__scroll" href="#work"><span>Scroll to explore</span><span aria-hidden="true">↓</span></a>
     </section>
   )
 }
@@ -99,43 +102,13 @@ export function ExperienceSnapshot() {
   )
 }
 
-export function PlaygroundPreview() {
-  return (
-    <section className="section section--playground">
-      <div className="shell playground-preview">
-        <div><p className="eyebrow">04 / Playground</p><h2>Space for the visual side.</h2><p>Selected explorations in graphic design, interaction and visual storytelling.</p></div>
-        <Link className="button button--outline" href="/playground">Explore the Playground <span aria-hidden="true">↗</span></Link>
-      </div>
-    </section>
-  )
-}
-
 export function AboutPreview() {
   return (
     <section className="section section--about-preview">
       <div className="shell about-preview">
-        <p className="eyebrow">05 / A little about me</p>
+        <p className="eyebrow">04 / A little about me</p>
         <p className="about-preview__statement">{aboutProfile.preview}</p>
         <Link className="text-link" href="/about">More about me <span aria-hidden="true">→</span></Link>
-      </div>
-    </section>
-  )
-}
-
-export function ContactBlock() {
-  const hasContactRoute = Boolean(site.email || site.linkedin || site.github || site.resumeHref)
-  if (!hasContactRoute) return null
-
-  return (
-    <section className="contact-block" id="contact">
-      <div className="shell contact-block__inner">
-        <div><p className="eyebrow">Have something useful to build?</p><h2>Let’s make it<br />clear, useful, and real.</h2></div>
-        <div className="contact-block__actions">
-          {site.email && <a className="button button--light" href={`mailto:${site.email}`}>Get in touch <span aria-hidden="true">↗</span></a>}
-          {site.linkedin && <a className="contact-block__resume" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>}
-          {site.github && <a className="contact-block__resume" href={site.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
-          <ResumeLink className="contact-block__resume" />
-        </div>
       </div>
     </section>
   )
