@@ -49,7 +49,7 @@ export const projects: ProjectRecord[] = [
       prose('results', 'Results', 'The deployed platform supported the Convergence CTF event in November 2025, with ~300 concurrent users (self-reported). This page does not treat that figure as a measured benchmark.'),
       bullets('limitations', 'Limitations', [
         'The concurrent-user figure is self-reported and is not a measured telemetry result.',
-        'The repository is not linked yet because credentials still need to be removed.',
+        'The repository is not currently linked.',
         'The later Convex rewrite is a different system and is not evidence for the deployed event.',
       ]),
     ],
@@ -76,7 +76,6 @@ export const projects: ProjectRecord[] = [
     role: 'Led product ideation, team coordination, and component integration across the agent workflow.',
     teamContext: 'Team hackathon project for EY Techathon. The case study describes the prototype and the shared build without presenting it as a production procurement system.',
     stack: ['LangGraph', 'PDF extraction', 'Human review'],
-    evidence: { label: 'View the code', note: '[FILL: EY Techathon repo URL]' },
     sections: [
       prose('problem', 'The problem', 'RFP responses involve extracting requirements from long documents, matching them to a product catalogue, and preparing a bid. The team explored how to organise those steps into a reviewable workflow for the Asian Paints problem statement.'),
       prose('constraints', 'Constraints', 'The project was a hackathon prototype that reached Round 2. It used process-memory state and still had integration risks. No real client RFPs, pricing data, credentials, or email addresses are included here.'),
@@ -87,14 +86,6 @@ export const projects: ProjectRecord[] = [
       ]),
       prose('decisions', 'Engineering decisions', 'The prototype separates model-assisted extraction from deterministic catalogue and pricing logic, and keeps human approval gates in the path before bid and email preparation. Review stays visible, but the build still needs durable state and tighter authorization before it could support a real procurement process. Duplicate legacy routes remain in the codebase, so this account follows the active path only.'),
       prose('implementation', 'Implementation', 'The active path extracts content from a PDF, uses a model call to identify technical requirements, matches those requirements to catalogue information, and applies deterministic pricing logic. It is a LangGraph workflow with graph state, memory-based checkpoints, and two human approval gates. A public walkthrough should use fixtures and keep outbound email disabled.'),
-      {
-        type: 'gallery' as const,
-        id: 'screenshots',
-        heading: 'Screenshots',
-        images: [
-          { src: '/Projects-Screenshots/EY-Techathon.jpeg', alt: 'EY Techathon RFP orchestrator workflow', usage: 'screenshot' as const, aspectRatio: '16/9' },
-        ],
-      },
       prose('validation', 'Validation', 'The available evidence shows that the workflow path and approval gates are present in source. It does not establish safe live email delivery, production authorization, procurement outcomes, or a verified public demo.'),
       prose('results', 'Results', 'The team connected document extraction, requirement analysis, catalogue matching, deterministic pricing, and bid preparation into a review-oriented prototype and reached Round 2. No savings, bid-win probability, or business outcome is claimed.'),
       bullets('limitations', 'Limitations', [
@@ -115,7 +106,7 @@ export const projects: ProjectRecord[] = [
     monogram: 'K',
     relationship: 'independent',
     categories: ['software'],
-    status: 'published',
+    status: 'draft',
     featured: false,
     summary: '[FILL: KS-Main summary — what it is and why it is the strongest software-architecture project]',
     role: '[FILL: KS-Main role — what Mahesh designed and built]',
@@ -187,9 +178,8 @@ export const projects: ProjectRecord[] = [
     featured: false,
     summary: 'I led the conception, planning, and technical development of an independent wildfire-detection prototype. The public metrics below are stored Stage-2 results, not gated, device, or flight scores.',
     role: 'Independent research and engineering; led conception, planning, and end-to-end technical development, with collaborators to be credited in formal project materials.',
-    teamContext: 'Independent work developed with collaborators. No paper status, presentation credential, or hardware deployment is claimed here. [FILL: paper status — PRESENTED at ICICA 2026, pending certificate confirmation]',
+    teamContext: 'Independent work developed with collaborators. No paper status, presentation credential, or hardware deployment is claimed here.',
     stack: ['CNN inference', 'TensorFlow Lite', 'Thermal imaging'],
-    evidence: { label: 'View the code', note: '[FILL: Wildfire repo URL, or state private]' },
     sections: [
       prose('problem', 'The problem', 'The project explores wildfire detection from thermal imagery, combining model inference with a physical gate and an edge-oriented export path. It is a research prototype, not a validated operational detection system.'),
       prose('constraints', 'Constraints', 'Evaluation evidence is historical and stage-specific. Stored Stage-2 results do not establish gated end-to-end performance, quantized-model performance, or operation on flight hardware. Dataset and imagery details are omitted from this public overview.'),
@@ -279,7 +269,7 @@ export const projects: ProjectRecord[] = [
     },
     sections: [
       prose('problem', 'The problem', 'The client product brought product browsing and commerce tasks into one application, covering the journey from catalogue discovery through cart and order management.'),
-      prose('constraints', 'Constraints', 'This was collaborative client work. Contributions were shared function-by-function with a friend rather than formally divided by module. Client-approved assets and sanitized examples are not yet part of this site. No production use, revenue, or user counts are verified.'),
+      prose('constraints', 'Constraints', 'This was collaborative client work. Contributions were shared function-by-function with a friend rather than formally divided by module. No production use, revenue, or user counts are verified.'),
       bullets('contribution', 'My contribution', [
         'Contributed across the full-stack application alongside a collaborator.',
         'Worked within product, cart, order, coupon, administration, and payment-related flows.',
