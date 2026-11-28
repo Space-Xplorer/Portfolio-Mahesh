@@ -1,4 +1,6 @@
 import { Outfit, Kaushan_Script } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { createPageMetadata } from '@/lib/metadata'
 import { site } from '@/content/site'
 import './globals.css'
@@ -27,7 +29,13 @@ export default function RootLayout({
       {/* suppressHydrationWarning: browser extensions (e.g. smart converters) inject attributes
           onto <body> after SSR, causing a benign hydration mismatch. This suppresses that warning
           without affecting any application behaviour. */}
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        {/* Vercel Analytics — privacy-friendly, cookie-free visitor tracking */}
+        <Analytics />
+        {/* Vercel Speed Insights — Core Web Vitals monitoring */}
+        <SpeedInsights />
+      </body>
     </html>
   )
 }
