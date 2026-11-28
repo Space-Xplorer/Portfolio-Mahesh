@@ -54,6 +54,12 @@ export type ProjectSection =
       textAlternative: string
     }
   | {
+      type: 'gallery'
+      id: string
+      heading: string
+      images: Asset[]
+    }
+  | {
       type: 'metric'
       id: string
       heading: string

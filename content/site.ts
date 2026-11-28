@@ -17,19 +17,24 @@ export const site: SiteConfig = {
   name: 'Maheshwar Patnala',
   positioning: 'I build thoughtful software.',
   introduction: 'Software engineer working across AI systems and product engineering.',
-  // Paste the approved Google Drive share URL here to enable résumé links site-wide.
-  resumeHref: 'https://drive.google.com/file/d/1_GoWtaDqbQWAIrsQD0MtC1e1AOTeWTUc/view?usp=drive_link',
+  // Resume link is read from NEXT_PUBLIC_RESUME_URL env variable so it can be updated
+  // without a code change. Set it in .env.local or in Vercel environment variables.
+  // Fallback to the last known URL if the env variable is not set.
+  resumeHref:
+    process.env.NEXT_PUBLIC_RESUME_URL ||
+    'https://drive.google.com/file/d/1T_viiWBoKZz6Vvoo-yunogA1lOzlBP-h/view?usp=sharing',
   // [FILL: email address]
   email: '',
   // [FILL: LinkedIn profile URL]
   linkedin: '',
   // [FILL: GitHub profile URL]
   github: '',
-  signature: 'Mahesh', // first name shown in the hero signature
-  // [FILL: Formspree endpoint URL]
-  formspreeEndpoint: '',
-  // [FILL: headshot photo]
-  headshotSrc: '',
+  signature: 'Mahesh', // first name shown in the hero signature (Kaushan Script)
+  // Formspree endpoint — read from env, fallback to .env value
+  formspreeEndpoint:
+    process.env.NEXT_PUBLIC_FORMSPREE_URL || 'https://formspree.io/f/mvzywlje',
+  // Headshot photo — ME.jpg is in public/ root
+  headshotSrc: '/ME.jpg',
   // Optional canonical override; Vercel's production domain is used automatically.
   origin: '',
   description:

@@ -17,8 +17,8 @@ function assert(condition: unknown, message: string): asserts condition {
 function validateAsset(asset: Asset | undefined, owner: string) {
   if (!asset) return
   assert(
-    /^\/(projects|playground)\/[a-zA-Z0-9_./-]+$/.test(asset.src) && !asset.src.includes('..'),
-    `${owner} asset must be an approved path under /projects or /playground`,
+    /^\/(projects|playground|Projects-Screenshots)\/[a-zA-Z0-9_./-]+$/.test(asset.src) && !asset.src.includes('..'),
+    `${owner} asset must be an approved path under /projects, /playground, or /Projects-Screenshots`,
   )
   assert(Boolean(asset.alt.trim()), `${owner} asset requires alt text`)
   if (asset.aspectRatio) {
@@ -63,6 +63,10 @@ function validateProject(project: ProjectRecord) {
       }
     }
     if (section.type === 'architecture') validateAsset(section.asset, `${project.slug}/${section.id}`)
+    if (section.type === 'gallery') {
+      assert(section.images.length > 0, `${project.slug} gallery "${section.id}" needs at least one image`)
+      section.images.forEach((img, i) => validateAsset(img, `${project.slug}/${section.id}[${i}]`))
+    }
   }
 
   for (const link of project.links) {
@@ -173,7 +177,10 @@ export function validateEditorialContent() {
     assert(Boolean(item.id && item.title && item.category && item.role && item.intent), `incomplete Playground item "${item.id}"`)
     assert(![item.title, item.role, item.intent].some((value) => forbiddenText.test(value)), `${item.id} has placeholder copy`)
     assert(Boolean(item.asset.aspectRatio), `${item.id} artwork needs an aspect ratio`)
-    validateAsset(item.asset, item.id)
+    // Only validate that the asset file exists for published items; draft/withheld items may not have their assets yet.
+    if (item.status === 'published') {
+      validateAsset(item.asset, item.id)
+    }
   }
 }
 

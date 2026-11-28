@@ -15,12 +15,17 @@ const metric = (id: string, heading: string, value: string, claimId: string) => 
 export const projects: ProjectRecord[] = [
   // [FILL: CTF repo URL — pending credential cleanup before linking]
   // [FILL: confirm exact stack from repo — include React/Vite if applicable]
-  // [FILL: CTF platform screenshot]
   {
     slug: 'ctf-platform' as ProjectRecord['slug'],
     title: 'CTF Platform',
     outcome: 'Helped ship the deployed platform for the November 2025 Convergence CTF, used by ~300 concurrent users (self-reported).',
     monogram: 'C',
+    cardImage: {
+      src: '/Projects-Screenshots/GDGC-CTF.png',
+      alt: 'GDGC CTF platform screenshot',
+      usage: 'screenshot' as const,
+      aspectRatio: '16/9',
+    },
     relationship: 'collaborative-project',
     categories: ['software', 'product'],
     status: 'published',
@@ -57,6 +62,12 @@ export const projects: ProjectRecord[] = [
     title: 'EY Techathon RFP Orchestrator',
     outcome: 'Reached Round 2 of EY Techathon on the Asian Paints problem statement with a human-reviewed RFP workflow prototype.',
     monogram: 'E',
+    cardImage: {
+      src: '/Projects-Screenshots/EY-Techathon.jpeg',
+      alt: 'EY Techathon RFP orchestrator workflow diagram',
+      usage: 'screenshot' as const,
+      aspectRatio: '16/9',
+    },
     relationship: 'team-hackathon',
     categories: ['software', 'ai', 'product'],
     status: 'published',
@@ -76,6 +87,14 @@ export const projects: ProjectRecord[] = [
       ]),
       prose('decisions', 'Engineering decisions', 'The prototype separates model-assisted extraction from deterministic catalogue and pricing logic, and keeps human approval gates in the path before bid and email preparation. Review stays visible, but the build still needs durable state and tighter authorization before it could support a real procurement process. Duplicate legacy routes remain in the codebase, so this account follows the active path only.'),
       prose('implementation', 'Implementation', 'The active path extracts content from a PDF, uses a model call to identify technical requirements, matches those requirements to catalogue information, and applies deterministic pricing logic. It is a LangGraph workflow with graph state, memory-based checkpoints, and two human approval gates. A public walkthrough should use fixtures and keep outbound email disabled.'),
+      {
+        type: 'gallery' as const,
+        id: 'screenshots',
+        heading: 'Screenshots',
+        images: [
+          { src: '/Projects-Screenshots/EY-Techathon.jpeg', alt: 'EY Techathon RFP orchestrator workflow', usage: 'screenshot' as const, aspectRatio: '16/9' },
+        ],
+      },
       prose('validation', 'Validation', 'The available evidence shows that the workflow path and approval gates are present in source. It does not establish safe live email delivery, production authorization, procurement outcomes, or a verified public demo.'),
       prose('results', 'Results', 'The team connected document extraction, requirement analysis, catalogue matching, deterministic pricing, and bid preparation into a review-oriented prototype and reached Round 2. No savings, bid-win probability, or business outcome is claimed.'),
       bullets('limitations', 'Limitations', [
@@ -88,6 +107,7 @@ export const projects: ProjectRecord[] = [
     claims: [],
   },
   // [FILL: KS-Main description, what it is, what it does, stack, repo URL]
+  // [FILL: KS-Main diagram or screenshot]
   {
     slug: 'ks-main' as ProjectRecord['slug'],
     title: 'KS-Main',
@@ -96,7 +116,7 @@ export const projects: ProjectRecord[] = [
     relationship: 'independent',
     categories: ['software'],
     status: 'published',
-    featured: true,
+    featured: false,
     summary: '[FILL: KS-Main summary — what it is and why it is the strongest software-architecture project]',
     role: '[FILL: KS-Main role — what Mahesh designed and built]',
     stack: [],
@@ -117,10 +137,11 @@ export const projects: ProjectRecord[] = [
     links: [],
     claims: [],
   },
+  // [FILL: sanitised Orbimesh diagram or screenshot approved by the employer]
   {
     slug: 'orbimesh' as ProjectRecord['slug'],
     title: 'Orbimesh',
-    outcome: 'Contributed to a product that moved from web task orchestration into a local Electron AI workspace.',
+    outcome: 'Contributed to an AI task-orchestration product that evolved from a web orchestration app into a local Electron AI workspace.',
     monogram: 'O',
     relationship: 'internship',
     categories: ['software', 'ai', 'product'],
@@ -244,12 +265,18 @@ export const projects: ProjectRecord[] = [
     relationship: 'client-collaboration',
     categories: ['software', 'product'],
     status: 'published',
-    featured: false,
+    featured: true,
     summary: 'I worked with a friend on a client product spanning product discovery, cart and order flows, coupons, administration, and payment integration. Our contributions were broadly shared rather than split into fixed modules.',
     role: 'Collaborator on a client product; work was shared broadly equally with a friend, without a formal module-by-module division.',
     teamContext: 'Client permission to showcase the project has been confirmed. No client data, private screenshots, or operational claims are included.',
     stack: ['React', 'Vite', 'Express', 'MongoDB', 'Razorpay'],
-    evidence: { label: 'View the code', note: '[FILL: EriMuga repo URL or state private]' },
+    evidence: { label: 'View the site', href: 'https://www.erindmuga.com' },
+    cardImage: {
+      src: '/Projects-Screenshots/Erindmuga-Page1.png',
+      alt: 'EriMuga product page screenshot',
+      usage: 'screenshot' as const,
+      aspectRatio: '16/9',
+    },
     sections: [
       prose('problem', 'The problem', 'The client product brought product browsing and commerce tasks into one application, covering the journey from catalogue discovery through cart and order management.'),
       prose('constraints', 'Constraints', 'This was collaborative client work. Contributions were shared function-by-function with a friend rather than formally divided by module. Client-approved assets and sanitized examples are not yet part of this site. No production use, revenue, or user counts are verified.'),
@@ -260,12 +287,22 @@ export const projects: ProjectRecord[] = [
       ]),
       prose('decisions', 'Engineering decisions', 'Price totals are recomputed on the server side so the backend remains responsible for the values used in commerce operations. The codebase also separates customer-facing flows from administrative functionality.'),
       prose('implementation', 'Implementation', 'The application combines a React and Vite interface with an Express and MongoDB backend. Commerce operations include product, cart, order, and coupon flows, with Razorpay integration points. Backend price recomputation sits on the server.'),
+      {
+        type: 'gallery' as const,
+        id: 'screenshots',
+        heading: 'Screenshots',
+        images: [
+          { src: '/Projects-Screenshots/Erindmuga-Page1.png', alt: 'EriMuga product listing page', usage: 'screenshot' as const, aspectRatio: '16/9' },
+          { src: '/Projects-Screenshots/Erindmuga-Page2.png', alt: 'EriMuga product detail page', usage: 'screenshot' as const, aspectRatio: '16/9' },
+          { src: '/Projects-Screenshots/Erindmuga-Page3.png', alt: 'EriMuga cart and order flow', usage: 'screenshot' as const, aspectRatio: '16/9' },
+          { src: '/Projects-Screenshots/Erindmuga-Page4.png', alt: 'EriMuga admin panel', usage: 'screenshot' as const, aspectRatio: '16/9' },
+        ],
+      },
       prose('validation', 'Validation', 'The implementation was reviewed at source level for its application flows and server-side price recomputation. This page does not claim current production operation or verified payment transactions.'),
       prose('results', 'Results', 'The work brought a broad set of commerce journeys into a single collaborative product build. Sales, revenue, successful transactions, and customer counts have not been verified and are not claimed.'),
       bullets('limitations', 'Limitations', [
         'Authorship was shared with one friend and should stay visible in any deeper walkthrough.',
         'Current deployment status and commercial outcomes are unknown.',
-        'A sanitized, client-approved asset set is still needed before screenshots can be shown.',
       ]),
     ],
     links: [],
@@ -279,11 +316,18 @@ export const projects: ProjectRecord[] = [
     relationship: 'collaborative-project',
     categories: ['software', 'product', 'design'],
     status: 'published',
-    featured: false,
+    featured: true,
     summary: 'We ideated and partly built a digital gifting experience around memory jars, e-cards, notes, media, and recipient flows. It remains an unfinished product exploration, not a launched service.',
     role: 'Co-creator and collaborator; ideation and implementation were shared with a friend.',
     teamContext: 'The collaborator is comfortable with a public overview. Examples and imagery on this site do not include private user media or personal messages.',
     stack: ['React', 'TypeScript', 'Supabase'],
+    evidence: { label: 'View the site', href: 'https://www.vivlit.com' },
+    cardImage: {
+      src: '/Projects-Screenshots/Vivlit-Page1.png',
+      alt: 'Vivlit gifting experience screenshot',
+      usage: 'screenshot' as const,
+      aspectRatio: '16/9',
+    },
     sections: [
       prose('problem', 'The problem', 'Vivlit explored ways to make digital gifts feel personal through collections of memories, notes, media, and recipient-focused experiences.'),
       prose('constraints', 'Constraints', 'The product was partly built and never meaningfully marketed. It is an unfinished exploration, with no adoption, revenue, launch, or active-user claims.'),
@@ -294,6 +338,21 @@ export const projects: ProjectRecord[] = [
       ]),
       prose('decisions', 'Engineering decisions', 'The project paired a typed React interface with Supabase-backed product exploration. It did not reach a completed release, so this case study does not imply that sharing or access controls are production-ready.'),
       prose('implementation', 'Implementation', 'The prototype explored creating a digital gift, adding notes or media, and presenting it through recipient-facing experiences. The codebase includes a React, Vite, and TypeScript frontend with Supabase-related flows for memory jars, e-cards, notes, media, and recipients. This summary stays at the concept and interface level.'),
+      {
+        type: 'gallery' as const,
+        id: 'screenshots',
+        heading: 'Screenshots',
+        images: [
+          { src: '/Projects-Screenshots/Vivlit-Page1.png', alt: 'Vivlit home page', usage: 'screenshot' as const, aspectRatio: '16/9' },
+          { src: '/Projects-Screenshots/Vivlit-Page2.png', alt: 'Vivlit gift creation flow', usage: 'screenshot' as const, aspectRatio: '16/9' },
+          { src: '/Projects-Screenshots/Vivlit-Page3.png', alt: 'Vivlit memory jar view', usage: 'screenshot' as const, aspectRatio: '16/9' },
+          { src: '/Projects-Screenshots/Vivlit-Page4.png', alt: 'Vivlit media upload experience', usage: 'screenshot' as const, aspectRatio: '16/9' },
+          { src: '/Projects-Screenshots/Vivlit-Page5.png', alt: 'Vivlit e-card flow', usage: 'screenshot' as const, aspectRatio: '16/9' },
+          { src: '/Projects-Screenshots/Vivlit-Page6.png', alt: 'Vivlit recipient experience', usage: 'screenshot' as const, aspectRatio: '16/9' },
+          { src: '/Projects-Screenshots/Vivlit-Page7.png', alt: 'Vivlit notes experience', usage: 'screenshot' as const, aspectRatio: '16/9' },
+          { src: '/Projects-Screenshots/Vivlit-Page8.png', alt: 'Vivlit sharing flow', usage: 'screenshot' as const, aspectRatio: '16/9' },
+        ],
+      },
       prose('validation', 'Validation', 'The work is an early prototype and product exploration. No active-user, launch, revenue, or private-sharing guarantee is claimed.'),
       prose('results', 'Results', 'The collaboration produced a partial prototype and a clearer exploration of how digital gifting could combine messages and media. It was not completed, launched, or meaningfully marketed.'),
       bullets('limitations', 'Limitations', [

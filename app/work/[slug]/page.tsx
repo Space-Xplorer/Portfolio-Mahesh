@@ -52,11 +52,13 @@ export default async function CaseStudyRoute({ params }: RouteProps) {
             {project.evidence &&
               (project.evidence.href ? (
                 <a className="evidence" href={project.evidence.href} target="_blank" rel="noreferrer">{project.evidence.label} <span aria-hidden="true">↗</span></a>
-              ) : (
+              ) : project.evidence.note ? (
                 <>
-                  <a className="evidence evidence--pending" aria-disabled tabIndex={-1}>{project.evidence.label}</a>
-                  {project.evidence.note && <p className="evidence__note">{project.evidence.note}</p>}
+                  <a className="evidence evidence--pending" aria-disabled="true" tabIndex={-1}>{project.evidence.label}</a>
+                  <p className="evidence__note">{project.evidence.note}</p>
                 </>
+              ) : (
+                <p className="evidence evidence--text">{project.evidence.label}</p>
               ))}
           </div>
         </header>
@@ -82,6 +84,22 @@ export default async function CaseStudyRoute({ params }: RouteProps) {
                   </div>
                   <p>{section.textAlternative}</p>
                 </>
+              )}
+              {section.type === 'gallery' && (
+                <div className="case-study-gallery">
+                  {section.images.map((img, i) => (
+                    <div key={img.src} className="case-study-gallery__item asset-frame" style={{ aspectRatio: img.aspectRatio ?? '16 / 9' }}>
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 400px"
+                        style={{ objectFit: 'cover', objectPosition: 'top' }}
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                      />
+                    </div>
+                  ))}
+                </div>
               )}
             </section>
           ))}

@@ -20,7 +20,7 @@ export function Hero() {
           <Link className="button button--dark" href="/#work">Explore my work <span aria-hidden="true">↓</span></Link>
           <ResumeLink className="text-link" />
         </div>
-        <div className="hero__underline" aria-hidden="true" />
+        <div className="hero__underline is-visible" aria-hidden="true" />
       </div>
       <div className="hero__art">
         <div className="hero__headshot">
@@ -30,11 +30,12 @@ export function Hero() {
               alt={`Portrait of ${site.name}`}
               fill
               priority
-              quality={82}
-              sizes="(max-width: 760px) 68vw, 280px"
+              quality={85}
+              sizes="(max-width: 760px) 72vw, 280px"
+              style={{ objectFit: 'cover', objectPosition: 'center top' }}
             />
           ) : (
-            <span>MP</span>
+            <span className="hero__headshot-initials">MP</span>
           )}
         </div>
       </div>

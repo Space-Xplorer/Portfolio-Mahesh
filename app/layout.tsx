@@ -24,7 +24,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${outfit.variable} ${kaushan.variable}`}>
-      <body>{children}</body>
+      {/* suppressHydrationWarning: browser extensions (e.g. smart converters) inject attributes
+          onto <body> after SSR, causing a benign hydration mismatch. This suppresses that warning
+          without affecting any application behaviour. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   )
 }

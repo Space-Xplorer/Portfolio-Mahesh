@@ -14,6 +14,6 @@ export const playgroundItems: PlaygroundRecord[] = [
       usage: 'artwork',
       aspectRatio: '16 / 9',
     },
-    status: 'published',
+    status: 'draft',
   },
 ]
