@@ -45,7 +45,7 @@ export const projects: ProjectRecord[] = [
       ]),
       prose('decisions', 'Engineering decisions', 'The deployed service kept live play on a FastAPI and WebSocket path with SQLite and SQLAlchemy for event state. That stack is the one this page describes. The later Convex rewrite is noted only so it is not confused with the system that ran the event.'),
       prose('implementation', 'Implementation', 'The deployed application served the November 2025 Convergence CTF with FastAPI, WebSockets, and SQLite/SQLAlchemy, plus a React/Vite client. I worked on gameplay, room progression, challenge and admin tools, integration, and deployment configuration. Backend transport, notifications, and the interface were built with the team. The Convex rewrite came later and was not what players used.'),
-      prose('validation', 'Validation', 'The event ran on the deployed FastAPI and WebSocket build. ~300 concurrent users (self-reported) is my record of that night, not an instrumented measurement. The repository stays unlinked until credentials are removed from its history.'),
+      prose('validation', 'Validation', 'The event ran on the deployed FastAPI and WebSocket build. ~300 concurrent users (self-reported) is my record of that night, not an instrumented measurement. The repository is not currently linked.'),
       prose('results', 'Results', 'The deployed platform supported the Convergence CTF event in November 2025, with ~300 concurrent users (self-reported). This page does not treat that figure as a measured benchmark.'),
       bullets('limitations', 'Limitations', [
         'The concurrent-user figure is self-reported and is not a measured telemetry result.',
@@ -85,7 +85,7 @@ export const projects: ProjectRecord[] = [
         'Drove integration of the components into a connected prototype.',
       ]),
       prose('decisions', 'Engineering decisions', 'The prototype separates model-assisted extraction from deterministic catalogue and pricing logic, and keeps human approval gates in the path before bid and email preparation. Review stays visible, but the build still needs durable state and tighter authorization before it could support a real procurement process. Duplicate legacy routes remain in the codebase, so this account follows the active path only.'),
-      prose('implementation', 'Implementation', 'The active path extracts content from a PDF, uses a model call to identify technical requirements, matches those requirements to catalogue information, and applies deterministic pricing logic. It is a LangGraph workflow with graph state, memory-based checkpoints, and two human approval gates. A public walkthrough should use fixtures and keep outbound email disabled.'),
+      prose('implementation', 'Implementation', 'The active path extracts content from a PDF, uses a model call to identify technical requirements, matches those requirements to catalogue information, and applies deterministic pricing logic. It is a LangGraph workflow with graph state, memory-based checkpoints, and two human approval gates.'),
       prose('validation', 'Validation', 'The available evidence shows that the workflow path and approval gates are present in source. It does not establish safe live email delivery, production authorization, procurement outcomes, or a verified public demo.'),
       prose('results', 'Results', 'The team connected document extraction, requirement analysis, catalogue matching, deterministic pricing, and bid preparation into a review-oriented prototype and reached Round 2. No savings, bid-win probability, or business outcome is claimed.'),
       bullets('limitations', 'Limitations', [
@@ -291,7 +291,7 @@ export const projects: ProjectRecord[] = [
       prose('validation', 'Validation', 'The implementation was reviewed at source level for its application flows and server-side price recomputation. This page does not claim current production operation or verified payment transactions.'),
       prose('results', 'Results', 'The work brought a broad set of commerce journeys into a single collaborative product build. Sales, revenue, successful transactions, and customer counts have not been verified and are not claimed.'),
       bullets('limitations', 'Limitations', [
-        'Authorship was shared with one friend and should stay visible in any deeper walkthrough.',
+        'Authorship was shared with one friend.',
         'Current deployment status and commercial outcomes are unknown.',
       ]),
     ],
@@ -347,7 +347,7 @@ export const projects: ProjectRecord[] = [
       prose('results', 'Results', 'The collaboration produced a partial prototype and a clearer exploration of how digital gifting could combine messages and media. It was not completed, launched, or meaningfully marketed.'),
       bullets('limitations', 'Limitations', [
         'The prototype is unfinished and was never launched.',
-        'Any future walkthrough should use synthetic gifts, accounts, and imagery.',
+        'Examples and imagery on this site do not include private user media or personal messages.',
         'Access controls and deployment reproducibility need review before stronger claims.',
       ]),
     ],
