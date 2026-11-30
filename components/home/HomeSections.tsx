@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { aboutProfile } from '@/content/about'
+import { papers } from '@/content/papers'
 import { site } from '@/content/site'
 import {
   getPublishedExperience,
@@ -16,10 +17,10 @@ export function Hero() {
   return (
     <section className="hero shell" id="hero">
       <div className="hero__copy">
-        <span className="hero__signature">{site.signature}</span>
         <p className="eyebrow"><span className="status-dot" /> Software · AI · Product</p>
         <h1>{site.positioning}</h1>
         <p className="hero__intro">{site.introduction}</p>
+        <p className="hero__invitation">{site.invitation}</p>
         <div className="hero__actions">
           <Link className="button button--dark" href="/#featured">Explore my work <span aria-hidden="true">↓</span></Link>
           <ResumeLink className="text-link" />
@@ -32,8 +33,9 @@ export function Hero() {
             <Image
               src={site.headshotSrc}
               alt={`Portrait of ${site.name}`}
-              width={280}
-              height={280}
+              width={340}
+              height={340}
+              sizes="(max-width: 760px) 96px, 340px"
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }}
               priority
               quality={85}
@@ -54,15 +56,19 @@ export function SelectedWork() {
   return (
     <section className="section section--featured" id="featured" aria-labelledby="featured-heading">
       <div className="shell">
-        <SectionHeading
-          id="featured-heading"
-          eyebrow="01 / Featured"
-          title="Featured"
-          description="Four pieces of work across engineering, research, and product."
-        />
+        <div className="reveal-item">
+          <SectionHeading
+            id="featured-heading"
+            eyebrow="01 / Featured"
+            title="Featured"
+            description="Four pieces of work across engineering, research, and product."
+          />
+        </div>
         <div className="featured-grid">
           {projects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} variant="featured" />
+            <div key={project.slug} className="reveal-item">
+              <ProjectCard project={project} index={index} variant="featured" />
+            </div>
           ))}
         </div>
       </div>
@@ -77,21 +83,22 @@ export function ExperienceSnapshot() {
   return (
     <section className="section section--experience" id="experience" aria-labelledby="experience-heading">
       <div className="shell">
-        <SectionHeading
-          id="experience-heading"
-          eyebrow="02 / Experience"
-          title="Experience"
-        />
+        <div className="reveal-item">
+          <SectionHeading
+            id="experience-heading"
+            eyebrow="02 / Experience"
+            title="Experience"
+          />
+        </div>
         <ol className="experience-timeline">
           {entries.map((entry) => (
-            <li className="experience-row" key={entry.id}>
+            <li className="experience-row reveal-item" key={entry.id}>
               <div className="experience-row__date">
                 {entry.period && <span className="experience-row__period">{entry.period}</span>}
               </div>
               <div className="experience-row__content">
                 <div className="experience-row__meta">
                   <span className="type-chip type-chip--project">{entry.chip}</span>
-                  {entry.draft && <span className="draft-pill">Draft, not published</span>}
                 </div>
                 <h3>{entry.title} · {entry.organisation}</h3>
                 <p>{entry.summary}</p>
@@ -116,12 +123,42 @@ export function ProjectsShowcase() {
   return (
     <section className="section section--projects" id="projects" aria-labelledby="projects-heading">
       <div className="shell">
-        <SectionHeading
-          id="projects-heading"
-          eyebrow="03 / Projects"
-          title="Projects"
-        />
+        <div className="reveal-item">
+          <SectionHeading
+            id="projects-heading"
+            eyebrow="03 / Projects"
+            title="Projects"
+          />
+        </div>
         <ProjectsSection projects={projects} />
+      </div>
+    </section>
+  )
+}
+
+export function PapersSection() {
+  if (papers.length === 0) return null
+
+  return (
+    <section className="section section--papers" id="papers" aria-labelledby="papers-heading">
+      <div className="shell">
+        <div className="reveal-item">
+          <SectionHeading
+            id="papers-heading"
+            eyebrow="04 / Papers"
+            title="Papers"
+          />
+        </div>
+        <div className="papers-grid">
+          {papers.map((paper) => (
+            <article className="paper-card reveal-item" key={paper.id}>
+              <span className="type-chip type-chip--project">{paper.chip}</span>
+              <h3>{paper.title}</h3>
+              <p className="paper-card__status">{paper.statusLine}</p>
+              <p className="paper-card__summary">{paper.summary}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -130,9 +167,9 @@ export function ProjectsShowcase() {
 export function AboutPreview() {
   return (
     <section className="section section--about-preview" id="about" aria-labelledby="about-heading">
-      <div className="shell about-preview">
+      <div className="shell about-preview reveal-item">
         <div>
-          <p className="eyebrow">04 / About</p>
+          <p className="eyebrow">05 / About</p>
           <h2 id="about-heading">About</h2>
         </div>
         <div>

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
+const SECTION_IDS = ['featured', 'experience', 'projects', 'papers', 'about', 'contact']
+
 export default function HeroAwareHeader({
   children,
   watchHero,
@@ -16,41 +18,65 @@ export default function HeroAwareHeader({
     if (!watchHero) return
 
     const header = headerRef.current
+    if (!header) return
+
     const hero = document.getElementById('hero')
-    if (!header || !hero) return
-    const activeHeader = header as HTMLElement
-    const activeHero = hero as HTMLElement
+    if (!hero) return
 
-    let frame = 0
+    const heroObserver = new IntersectionObserver(
+      ([entry]) => {
+        setOverHero(entry.isIntersecting)
+      },
+      { threshold: 0.05 },
+    )
+    heroObserver.observe(hero)
 
-    function updateSurface() {
-      frame = 0
-      const heroBounds = activeHero.getBoundingClientRect()
-      const headerHeight = activeHeader.getBoundingClientRect().height
-      const scrollRange = Math.max(heroBounds.height - headerHeight, 1)
-      const progress = Math.min(1, Math.max(0, (heroBounds.height - heroBounds.bottom) / scrollRange))
-      const channel = Math.round(25 + 230 * progress)
-      const alpha = 0.48 + 0.52 * progress
-      const lightNav = progress < 0.75
-      const overlapsHero = heroBounds.bottom > headerHeight && heroBounds.top < window.innerHeight
+    const sectionElements = SECTION_IDS
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
 
-      activeHeader.style.backgroundColor = `rgba(${channel}, ${channel}, ${channel}, ${alpha})`
-      activeHeader.style.color = lightNav ? 'var(--color-paper)' : 'var(--color-ink)'
-      activeHeader.dataset.navTone = lightNav ? 'light' : 'dark'
-      if (activeHeader.dataset.overHero !== String(overlapsHero)) setOverHero(overlapsHero)
+    const visibleSections = new Map<string, number>()
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleSections.set(entry.target.id, entry.intersectionRatio)
+          } else {
+            visibleSections.delete(entry.target.id)
+          }
+        }
+
+        let activeId = ''
+        for (const id of SECTION_IDS) {
+          if (visibleSections.has(id)) {
+            activeId = id
+            break
+          }
+        }
+
+        const links = header.querySelectorAll<HTMLAnchorElement>('nav a[href*="#"]')
+        for (const link of links) {
+          const hash = link.getAttribute('href')?.split('#')[1] ?? ''
+          if (hash && hash === activeId) {
+            link.setAttribute('aria-current', 'true')
+            link.dataset.active = 'true'
+          } else {
+            link.removeAttribute('aria-current')
+            delete link.dataset.active
+          }
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.25, 0.5] },
+    )
+
+    for (const el of sectionElements) {
+      sectionObserver.observe(el)
     }
 
-    function scheduleSurfaceUpdate() {
-      if (!frame) frame = window.requestAnimationFrame(updateSurface)
-    }
-
-    updateSurface()
-    window.addEventListener('scroll', scheduleSurfaceUpdate, { passive: true })
-    window.addEventListener('resize', scheduleSurfaceUpdate)
     return () => {
-      window.removeEventListener('scroll', scheduleSurfaceUpdate)
-      window.removeEventListener('resize', scheduleSurfaceUpdate)
-      if (frame) window.cancelAnimationFrame(frame)
+      heroObserver.disconnect()
+      sectionObserver.disconnect()
     }
   }, [watchHero])
 
@@ -60,7 +86,8 @@ export default function HeroAwareHeader({
       className="site-header"
       data-hero-aware={watchHero}
       data-over-hero={overHero}
-      data-nav-tone={watchHero ? 'light' : 'dark'}
+      data-show-brand={!overHero}
+      data-nav-tone={overHero ? 'light' : 'dark'}
     >
       {children}
     </header>

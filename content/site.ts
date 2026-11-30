@@ -2,6 +2,7 @@ type SiteConfig = {
   name: string
   positioning: string
   introduction: string
+  invitation: string
   resumeHref: string
   email: string
   linkedin: string
@@ -15,9 +16,9 @@ type SiteConfig = {
 
 export const site: SiteConfig = {
   name: 'Maheshwar Patnala',
-  positioning: 'I build thoughtful software.',
-  introduction:
-    "I'm drawn to hard problems, figuring out solutions, and seeing them work. I build across software and AI, with an interest in turning useful ideas into products.",
+  positioning: 'Maheshwar Patnala',
+  introduction: 'Software engineer working across AI systems, research and product ideas.',
+  invitation: "Explore what I've built, how it evolved, and my part in it.",
   // Resume link is read from NEXT_PUBLIC_RESUME_URL env variable so it can be updated
   // without a code change. Set it in .env.local or in Vercel environment variables.
   // Fallback to the last known URL if the env variable is not set.
@@ -39,7 +40,7 @@ export const site: SiteConfig = {
   // Optional canonical override; Vercel's production domain is used automatically.
   origin: '',
   description:
-    'Portfolio of Maheshwar Patnala, a software engineer building thoughtful software and AI products.',
+    'Portfolio of Maheshwar Patnala: software engineer working across AI systems, research and product ideas.',
 } as const
 
 // [FILL: Playground items — add 4-6 real experiments before re-enabling nav and teaser]
@@ -47,6 +48,7 @@ export const navigation = [
   { label: 'Featured', href: '/#featured' },
   { label: 'Experience', href: '/#experience' },
   { label: 'Projects', href: '/#projects' },
+  { label: 'Papers', href: '/#papers' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ] as const

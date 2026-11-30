@@ -1,31 +1,53 @@
-import CopyEmailButton from '@/components/ui/CopyEmailButton'
 import ContactForm from '@/components/ui/ContactForm'
-import { GitHubIcon, LinkedInIcon } from '@/components/ui/icons'
 import ResumeLink from '@/components/ui/ResumeLink'
+import { contactInfo } from '@/lib/contact'
 import { site } from '@/content/site'
 
 export default function ContactPanel() {
   return (
     <section className="contact-panel" id="contact" aria-labelledby="contact-heading">
       <div className="shell">
-        <div className="contact-panel__inner">
-          <h2 id="contact-heading">Contact</h2>
-          <p className="contact-panel__intro">Open to graduate SWE and AI engineering roles.</p>
-          <div className="contact-panel__actions">
-            <CopyEmailButton email={site.email} />
-            {site.github ? (
-              <a className="contact-panel__link" href={site.github} target="_blank" rel="noreferrer">
-                <GitHubIcon /> GitHub
-              </a>
-            ) : null}
-            {site.linkedin ? (
-              <a className="contact-panel__link" href={site.linkedin} target="_blank" rel="noreferrer">
-                <LinkedInIcon /> LinkedIn
-              </a>
-            ) : null}
-            <ResumeLink className="contact-panel__link" />
+        <div className="contact-card reveal-item">
+          <div className="contact-card__info">
+            <h2 id="contact-heading">Contact</h2>
+            <p className="contact-panel__intro">Open to graduate SWE and AI engineering roles.</p>
+            <ul className="contact-card__links" aria-label="Direct contact links">
+              <li>
+                <a className="contact-panel__link" href={`mailto:${contactInfo.email}`}>
+                  Email <span className="contact-panel__detail">{contactInfo.email}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="contact-panel__link"
+                  href={contactInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              {contactInfo.linkedin ? (
+                <li>
+                  <a
+                    className="contact-panel__link"
+                    href={contactInfo.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ) : null}
+              <li>
+                <ResumeLink className="contact-panel__link" />
+              </li>
+            </ul>
           </div>
-          <ContactForm formspreeEndpoint={site.formspreeEndpoint} />
+          <div className="contact-card__form">
+            <h3 className="contact-card__form-heading">Or send a message</h3>
+            <ContactForm formspreeEndpoint={site.formspreeEndpoint} />
+          </div>
         </div>
       </div>
     </section>

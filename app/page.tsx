@@ -5,10 +5,12 @@ import {
   AboutPreview,
   ExperienceSnapshot,
   Hero,
+  PapersSection,
   ProjectsShowcase,
   SelectedWork,
 } from '@/components/home/HomeSections'
 import ContactPanel from '@/components/ui/ContactPanel'
+import RevealObserver from '@/components/ui/RevealObserver'
 
 export default function HomePage() {
   return (
@@ -20,10 +22,12 @@ export default function HomePage() {
         <SelectedWork />
         <ExperienceSnapshot />
         <ProjectsShowcase />
+        <PapersSection />
         <AboutPreview />
         <ContactPanel />
       </main>
       <SiteFooter />
+      <RevealObserver />
     </>
   )
 }
