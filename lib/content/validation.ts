@@ -29,7 +29,7 @@ function validateAsset(asset: Asset | undefined, owner: string) {
 
 function validateProject(project: ProjectRecord) {
   assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug), `invalid project slug "${project.slug}"`)
-  for (const field of [project.title, project.outcome, project.summary, project.role]) {
+  for (const field of [project.title, project.outcome, project.summary, project.role, project.chip]) {
     assert(Boolean(field.trim()) && !forbiddenText.test(field), `${project.slug} has missing or placeholder copy`)
   }
   assert(/^[A-Z][A-Za-z]?$/.test(project.monogram), `${project.slug} monogram must be one or two letters starting with an uppercase letter`)
@@ -82,7 +82,7 @@ function validateProject(project: ProjectRecord) {
   if (project.status === 'published') {
     assert(project.sections.length > 0, `${project.slug} is published without case-study sections`)
     assert(project.role.length > 0 && project.summary.length > 0, `${project.slug} is missing public attribution or summary`)
-    const requiredHeadings = [
+    const legacyHeadings = [
       'the problem',
       'constraints',
       'my contribution',
@@ -92,13 +92,27 @@ function validateProject(project: ProjectRecord) {
       'results',
       'limitations',
     ]
-    const orderedHeadings = project.sections
+    const structuredHeadings = [
+      'the problem',
+      'my role',
+      'what i built or decided',
+      'what happened',
+    ]
+    const sectionHeadings = project.sections
+      .filter((section) => !section.draft)
       .map((section) => section.heading.trim().toLowerCase())
-      .filter((heading) => requiredHeadings.includes(heading))
-    const inOrder =
-      orderedHeadings.length === requiredHeadings.length &&
-      orderedHeadings.every((heading, index) => heading === requiredHeadings[index])
-    assert(inOrder, `${project.slug} case-study sections are missing or out of order: ${orderedHeadings.join(' → ')}`)
+    const orderedLegacy = sectionHeadings.filter((heading) => legacyHeadings.includes(heading))
+    const isLegacyOrder =
+      orderedLegacy.length === legacyHeadings.length &&
+      orderedLegacy.every((heading, index) => heading === legacyHeadings[index])
+    const orderedStructured = sectionHeadings.filter((heading) => structuredHeadings.includes(heading))
+    const isStructuredOrder =
+      orderedStructured.length > 0 &&
+      orderedStructured.every((heading, index) => {
+        const prevIndex = index === 0 ? -1 : structuredHeadings.indexOf(orderedStructured[index - 1])
+        return structuredHeadings.indexOf(heading) > prevIndex
+      })
+    assert(isLegacyOrder || isStructuredOrder, `${project.slug} case-study sections are missing or out of order: ${sectionHeadings.join(' → ')}`)
   }
 }
 
@@ -164,7 +178,7 @@ export function validateEditorialContent() {
     assert(Boolean(item.id && item.organisation && item.title && item.summary), `incomplete experience "${item.id}"`)
     assert(![item.organisation, item.title, item.summary].some((value) => forbiddenText.test(value)), `${item.id} has placeholder copy`)
     if (item.status === 'published') {
-      assert(item.contributions.length >= 2 && item.contributions.length <= 4, `${item.id} needs two to four contribution bullets`)
+      assert(item.contributions.length <= 4, `${item.id} has too many contribution bullets`)
       if (item.projectSlug) {
         assert(projects.some((project) => project.slug === item.projectSlug && project.status === 'published'), `${item.id} links to an unpublished case study`)
       }

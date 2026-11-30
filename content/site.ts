@@ -16,7 +16,8 @@ type SiteConfig = {
 export const site: SiteConfig = {
   name: 'Maheshwar Patnala',
   positioning: 'I build thoughtful software.',
-  introduction: 'Software engineer working across AI systems and product engineering.',
+  introduction:
+    "I'm drawn to hard problems, figuring out solutions, and seeing them work. I build across software and AI, with an interest in turning useful ideas into products.",
   // Resume link is read from NEXT_PUBLIC_RESUME_URL env variable so it can be updated
   // without a code change. Set it in .env.local or in Vercel environment variables.
   // Fallback to the last known URL if the env variable is not set.
@@ -29,7 +30,7 @@ export const site: SiteConfig = {
   linkedin: '',
   // [FILL: GitHub profile URL]
   github: '',
-  signature: 'Mahesh', // first name shown in the hero signature (Kaushan Script)
+  signature: 'Maheshwar', // signature shown in the hero (Imperial Script)
   // Formspree endpoint — read from env, fallback to .env value
   formspreeEndpoint:
     process.env.NEXT_PUBLIC_FORMSPREE_URL || 'https://formspree.io/f/mvzywlje',
@@ -43,9 +44,11 @@ export const site: SiteConfig = {
 
 // [FILL: Playground items — add 4-6 real experiments before re-enabling nav and teaser]
 export const navigation = [
-  { label: 'Work', href: '/#work' },
+  { label: 'Featured', href: '/#featured' },
   { label: 'Experience', href: '/#experience' },
-  { label: 'About', href: '/about' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ] as const
 
 export const capabilityGroups = [

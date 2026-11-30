@@ -6,13 +6,36 @@ import '@/lib/content/validation'
 import type {
   ExperienceRecord,
   PlaygroundRecord,
+  ProjectFilterTag,
   ProjectRecord,
   ProjectSlug,
   PublishedProject,
   PublishedSection,
 } from '@/lib/content/types'
 
+export function isPreviewDraftsEnabled(): boolean {
+  const val = process.env.PREVIEW_DRAFTS?.trim().toLowerCase()
+  return Boolean(val && val !== '0' && val !== 'false')
+}
+
+function isRecordVisible(record: { status: string; draft?: boolean }): boolean {
+  if (record.status === 'withheld') return false
+  if (record.draft || record.status === 'draft') {
+    return isPreviewDraftsEnabled()
+  }
+  return record.status === 'published'
+}
+
+function deriveFilterTags(record: ProjectRecord): ProjectFilterTag[] {
+  if (record.filterTags && record.filterTags.length > 0) return record.filterTags
+  const tags: ProjectFilterTag[] = []
+  if (record.categories.includes('software')) tags.push('Software')
+  if (record.categories.includes('ai')) tags.push('AI')
+  return tags
+}
+
 function publicProject(record: ProjectRecord): PublishedProject {
+  const previewDrafts = isPreviewDraftsEnabled()
   const eligibleClaims = record.claims.filter(
     (claim) =>
       claim.approvedForPublic &&
@@ -22,6 +45,7 @@ function publicProject(record: ProjectRecord): PublishedProject {
 
   const sections: PublishedSection[] = []
   for (const section of record.sections) {
+    if (section.draft && !previewDrafts) continue
     if (section.type !== 'metric') {
       sections.push(section)
       continue
@@ -34,6 +58,7 @@ function publicProject(record: ProjectRecord): PublishedProject {
         heading: section.heading,
         value: section.value,
         context: claim.context,
+        draft: section.draft,
       })
     }
   }
@@ -43,11 +68,15 @@ function publicProject(record: ProjectRecord): PublishedProject {
     title: record.title,
     outcome: record.outcome,
     monogram: record.monogram,
+    chip: record.chip,
+    draft: Boolean(record.draft || record.status === 'draft'),
     relationship: record.relationship,
     categories: record.categories,
+    filterTags: deriveFilterTags(record),
     featured: record.featured,
     summary: record.summary,
     role: record.role,
+    ...(previewDrafts && record.draftNote ? { draftNote: record.draftNote } : {}),
     teamContext: record.teamContext,
     period: record.period,
     stack: record.stack,
@@ -75,7 +104,7 @@ export function getPublicClaims(
 }
 
 function publishedProjects() {
-  return projects.filter((project) => project.status === 'published')
+  return projects.filter(isRecordVisible)
 }
 
 export function getPublishedProjects(): PublishedProject[] {
@@ -108,7 +137,7 @@ export function getRelatedProjects(
 }
 
 export function getPublishedExperience(): ExperienceRecord[] {
-  return experience.filter((item) => item.status === 'published')
+  return experience.filter(isRecordVisible)
 }
 
 export function getPublishedPlaygroundItems(): PlaygroundRecord[] {

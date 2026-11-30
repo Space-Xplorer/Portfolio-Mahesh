@@ -1,4 +1,4 @@
-import { Outfit, Kaushan_Script } from 'next/font/google'
+import { Outfit, Imperial_Script } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { createPageMetadata } from '@/lib/metadata'
@@ -12,7 +12,7 @@ const outfit = Outfit({
   display: 'swap',
 })
 
-const kaushan = Kaushan_Script({
+const cursive = Imperial_Script({
   subsets: ['latin'],
   weight: ['400'],
   variable: '--font-kaushan',
@@ -25,7 +25,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${kaushan.variable}`}>
+    <html lang="en" className={`${outfit.variable} ${cursive.variable}`}>
       {/* suppressHydrationWarning: browser extensions (e.g. smart converters) inject attributes
           onto <body> after SSR, causing a benign hydration mismatch. This suppresses that warning
           without affecting any application behaviour. */}

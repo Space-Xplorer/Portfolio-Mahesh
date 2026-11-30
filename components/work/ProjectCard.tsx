@@ -1,24 +1,25 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { PublishedProject } from '@/lib/content/types'
-import RelationshipLabel from '@/components/work/RelationshipLabel'
 
 export default function ProjectCard({
   project,
   index,
   priority = false,
+  variant = 'featured',
 }: {
   project: PublishedProject
   index: number
   priority?: boolean
+  variant?: 'featured' | 'project'
 }) {
-  // Only the first two cards get priority loading — the rest lazy-load
   const shouldPrioritize = priority || index < 2
+  const isFeatured = variant === 'featured'
 
   return (
-    <article className="project-card">
-      <div className="project-card__visual" aria-hidden="true">
-        {project.cardImage ? (
+    <article className={`project-card project-card--${variant}`}>
+      {project.cardImage && (
+        <div className="project-card__visual">
           <Image
             src={project.cardImage.src}
             alt={project.cardImage.alt}
@@ -28,31 +29,30 @@ export default function ProjectCard({
             loading={shouldPrioritize ? 'eager' : 'lazy'}
             priority={shouldPrioritize}
           />
-        ) : (
-          <span className="project-card__monogram" aria-hidden="true">
-            {project.monogram}
-          </span>
-        )}
-      </div>
+        </div>
+      )}
       <div className="project-card__body">
         <div className="project-card__meta">
-          <RelationshipLabel relationship={project.relationship} />
-          {project.period && <span>{project.period}</span>}
+          <span className={`type-chip type-chip--${variant}`}>{project.chip}</span>
+          {project.draft && <span className="draft-pill">Draft, not published</span>}
         </div>
         <h3>
           <Link href={`/work/${project.slug}`}>
             {project.title}
-            <span aria-hidden="true"> ↗</span>
           </Link>
         </h3>
-        <p>{project.summary}</p>
-        <ul className="tag-list" aria-label="Project areas">
-          {project.categories.map((category) => (
-            <li key={category}>{category}</li>
-          ))}
-        </ul>
-        <Link className="text-link" href={`/work/${project.slug}`}>
-          View case study <span aria-hidden="true">→</span>
+        <p className={isFeatured ? 'project-card__summary--featured' : 'project-card__summary'}>
+          {project.summary}
+        </p>
+        {!isFeatured && project.filterTags.length > 0 && (
+          <ul className="tag-list" aria-label="Project areas">
+            {project.filterTags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        )}
+        <Link className="text-link project-card__cta" href={`/work/${project.slug}`}>
+          {isFeatured ? 'Read the full story' : 'Read more'} <span aria-hidden="true">→</span>
         </Link>
       </div>
     </article>

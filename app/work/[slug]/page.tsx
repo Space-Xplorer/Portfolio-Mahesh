@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation'
 import SiteHeader from '@/components/layout/SiteHeader'
 import SiteFooter from '@/components/layout/SiteFooter'
 import RelationshipLabel from '@/components/work/RelationshipLabel'
+import { DraftBanner } from '@/components/ui/DraftBanner'
+import FocusHeading from '@/components/ui/FocusHeading'
 import { getPublishedProjectBySlug, getPublishedProjects, getRelatedProjects } from '@/lib/content/queries'
 import { createPageMetadata } from '@/lib/metadata'
 
@@ -34,14 +36,24 @@ export default async function CaseStudyRoute({ params }: RouteProps) {
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <header className="case-study-hero shell">
-          <Link className="text-link" href="/#work">← Selected work</Link>
-          <p className="eyebrow" style={{ marginTop: '2rem' }}>{project.categories.join(' / ')}</p>
+          {project.draft && <DraftBanner />}
+          <Link className="text-link" href={project.featured ? '/#featured' : '/#projects'}>
+            ← {project.featured ? 'Featured' : 'Projects'}
+          </Link>
+          <p className="eyebrow" style={{ marginTop: '2rem' }}>{project.chip}</p>
           <RelationshipLabel relationship={project.relationship} />
-          <h1>{project.title}</h1>
+          <FocusHeading targetId="page-heading" />
+          <h1 id="page-heading" tabIndex={-1}>{project.title}</h1>
           <p className="case-study-hero__outcome">{project.outcome}</p>
           <p>{project.summary}</p>
+          {project.draftNote && (
+            <div className="draft-callout" role="note">
+              <span className="draft-banner__badge">Draft, not published</span>
+              <p>{project.draftNote}</p>
+            </div>
+          )}
           {project.heroAsset && (
-            <div className="asset-frame" style={{ aspectRatio: project.heroAsset.aspectRatio ?? '16 / 9', marginTop: '2.5rem' }}>
+            <div className="asset-frame" style={{ aspectRatio: project.heroAsset.aspectRatio ?? '16 / 9', marginTop: '2.5rem', position: 'relative' }}>
               <Image src={project.heroAsset.src} alt={project.heroAsset.alt} fill priority sizes="100vw" style={{ objectFit: 'cover' }} />
             </div>
           )}
@@ -73,13 +85,14 @@ export default async function CaseStudyRoute({ params }: RouteProps) {
           </section>
           {project.sections.map((section) => (
             <section className="case-study-section" id={section.id} key={section.id}>
+              {section.draft && <DraftBanner />}
               <h2>{section.heading}</h2>
               {section.type === 'prose' && <p>{section.body}</p>}
               {section.type === 'bullets' && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}
               {section.type === 'metric' && <div><strong>{section.value}</strong><p>{section.context}</p></div>}
               {section.type === 'architecture' && (
                 <>
-                  <div className="asset-frame" style={{ aspectRatio: section.asset.aspectRatio ?? '16 / 9' }}>
+                  <div className="asset-frame" style={{ aspectRatio: section.asset.aspectRatio ?? '16 / 9', position: 'relative' }}>
                     <Image src={section.asset.src} alt={section.asset.alt} fill sizes="(max-width: 800px) 100vw, 800px" style={{ objectFit: 'contain' }} />
                   </div>
                   <p>{section.textAlternative}</p>
@@ -88,7 +101,7 @@ export default async function CaseStudyRoute({ params }: RouteProps) {
               {section.type === 'gallery' && (
                 <div className="case-study-gallery">
                   {section.images.map((img, i) => (
-                    <div key={img.src} className="case-study-gallery__item asset-frame" style={{ aspectRatio: img.aspectRatio ?? '16 / 9' }}>
+                    <div key={img.src} className="case-study-gallery__item asset-frame" style={{ aspectRatio: img.aspectRatio ?? '16 / 9', position: 'relative' }}>
                       <Image
                         src={img.src}
                         alt={img.alt}

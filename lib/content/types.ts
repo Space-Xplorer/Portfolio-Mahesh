@@ -10,6 +10,7 @@ export type Relationship =
   | 'coursework'
 
 export type ProjectCategory = 'software' | 'ai' | 'research' | 'product' | 'design'
+export type ProjectFilterTag = 'Software' | 'AI'
 export type PublicationStatus = 'published' | 'draft' | 'withheld'
 export type EvidenceType =
   | 'verified-artifact'
@@ -44,20 +45,22 @@ export type Asset = {
 }
 
 export type ProjectSection =
-  | { type: 'prose'; id: string; heading: string; body: string }
-  | { type: 'bullets'; id: string; heading: string; items: string[] }
+  | { type: 'prose'; id: string; heading: string; body: string; draft?: boolean }
+  | { type: 'bullets'; id: string; heading: string; items: string[]; draft?: boolean }
   | {
       type: 'architecture'
       id: string
       heading: string
       asset: Asset
       textAlternative: string
+      draft?: boolean
     }
   | {
       type: 'gallery'
       id: string
       heading: string
       images: Asset[]
+      draft?: boolean
     }
   | {
       type: 'metric'
@@ -65,6 +68,7 @@ export type ProjectSection =
       heading: string
       value: string
       claimId: string
+      draft?: boolean
     }
 
 export type ProjectEvidence = {
@@ -78,12 +82,16 @@ export type ProjectRecord = {
   title: string
   outcome: string
   monogram: string
+  chip: string
+  draft: boolean
   relationship: Relationship
   categories: ProjectCategory[]
+  filterTags?: ProjectFilterTag[]
   status: PublicationStatus
   featured: boolean
   summary: string
   role: string
+  draftNote?: string
   teamContext?: string
   period?: string
   stack: string[]
@@ -97,12 +105,13 @@ export type ProjectRecord = {
 
 export type PublishedSection =
   | Exclude<ProjectSection, { type: 'metric' }>
-  | { type: 'metric'; id: string; heading: string; value: string; context: string }
+  | { type: 'metric'; id: string; heading: string; value: string; context: string; draft?: boolean }
 
 export type PublishedProject = Omit<
   ProjectRecord,
-  'status' | 'claims' | 'links' | 'sections'
+  'status' | 'claims' | 'links' | 'sections' | 'filterTags'
 > & {
+  filterTags: ProjectFilterTag[]
   links: ApprovedLink[]
   claims: Array<{ statement: string; context?: string }>
   sections: PublishedSection[]
@@ -112,6 +121,8 @@ export type ExperienceRecord = {
   id: string
   organisation: string
   title: string
+  chip: string
+  draft: boolean
   relationship: Relationship
   period?: string
   summary: string

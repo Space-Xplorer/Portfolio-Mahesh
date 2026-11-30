@@ -21,8 +21,8 @@ const ContentSecurityPolicy = [
   // Dev mode also requires 'unsafe-eval' for React's error overlay and call-stack reconstruction.
   // Production never uses eval() — React drops it entirely in prod builds.
   isDev
-    ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
-    : "script-src 'self' 'unsafe-inline'",
+    ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com"
+    : "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
   // Inline styles are used by Next.js and CSS-in-JS patterns.
   "style-src 'self' 'unsafe-inline'",
   // Fonts are self-hosted via next/font — no external font CDN needed.
@@ -30,7 +30,7 @@ const ContentSecurityPolicy = [
   // Images: self + data URIs (used by Next.js Image) + blob (canvas exports if any).
   "img-src 'self' data: blob:",
   // Formspree endpoint for the contact form. Add other APIs here if needed.
-  "connect-src 'self' https://formspree.io",
+  "connect-src 'self' https://formspree.io https://va.vercel-scripts.com https://vitals.vercel-insights.com",
   // No frames, objects, or base tag overrides.
   "frame-src 'none'",
   "object-src 'none'",
@@ -89,6 +89,13 @@ const nextConfig = {
         headers: securityHeaders,
       },
     ]
+  },
+
+  // Restore browser scroll position on Back/Forward navigation.
+  // Next.js App Router respects the browser's native scroll restoration
+  // when this is set; without it the router resets scroll on every navigation.
+  experimental: {
+    scrollRestoration: true,
   },
 
   // Image optimisation — Next.js handles WebP/AVIF conversion, resizing, and caching.

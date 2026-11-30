@@ -12,7 +12,7 @@ export const aboutProfile = {
   approach:
     'I approach a new problem by making its users, constraints, system boundaries and evidence visible, then iterating on the parts that matter most.',
   preview:
-    'I like working where thoughtful engineering meets useful products and clear experiences.',
+    "I'm drawn to hard problems, figuring out solutions, and seeing them work. I build across software and AI, with an interest in turning useful ideas into products.",
   education: {
     degree: 'Bachelor of Technology in Computer Science',
     specialization: 'Minor in Artificial Intelligence & Machine Learning',
